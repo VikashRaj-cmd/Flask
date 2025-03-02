@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %} Home {% endblock title %}  
+{% block body %}
+
+    <div class="container my-3">
+        <h3>Login Details</h3>
+        <form action="/" method="POST">
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" name="title" id="title" aria-describedby="emailHelp">
+              <!-- <div id="emailHelp" class="form-text">We'll never share your Title with anyone else.</div> -->
+            </div>
+            <div class="mb-3">
+              <label for="desc" class="form-label">Description</label>
+              <input type="text" class="form-control" name="desc" id="desc">
+            </div>
+
+            <button type="submit" class="btn btn-dark">Submit</button>
+          </form>
+    </div>
+    <div class="container my-3">
+        <h3>Table</h3>
+        {% if allProject|length == 0 %}
+        <div class="alert alert-dark" role="alert">
+          No Details Found. Add your details now!
+        </div>
+          {% else %}
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Sno</th>
+                <th scope="col">Title</th>
+                <th scope="col">Description</th>
+                <th scope="col">Time</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for project in allProject %} 
+              <tr>
+                <th scope="row">{{loop.index}}</th>
+                <td>{{project.title}}</td>
+                <td>{{project.desc}}</td>
+                <td>{{project.date_created}}</td>
+                <td>
+                  <a href="/update/{{project.sno}}" type="button" class="btn btn-outline-dark btn-sm mx-1">Update</button>
+                  <a href="/delete/{{project.sno}}" type="button" class="btn btn-outline-dark btn-sm mx-1">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+              {% endfor %}
+      {% endif %}
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    {% endblock body %}
